@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiAnuncios - Compra y Vende</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #ff6b6b;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #ee5a52;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+        }
+
+        .search-section {
+            background: white;
+            padding: 2rem;
+            margin: 2rem 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        select {
+            padding: 0.875rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            background: white;
+        }
+
+        /* Advanced Filters */
+        .advanced-filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .filters-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .filters-toggle h3 {
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .filters-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .filters-content.active {
+            max-height: 1000px;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .filter-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .filter-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: #333;
+        }
+
+        .price-range {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .price-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+        }
+
+        .filter-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-chip {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            font-size: 0.9rem;
+        }
+
+        .filter-chip:hover {
+            border-color: #667eea;
+        }
+
+        .filter-chip.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .sort-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .sort-options {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .sort-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .sort-btn:hover {
+            border-color: #667eea;
+        }
+
+        .sort-btn.active {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .active-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .active-filter-tag {
+            background: #667eea;
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .active-filter-tag button {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .category-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .category-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-name {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .listings {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .listing-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+        }
+
+        .listing-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+
+        .listing-content {
+            padding: 1.25rem;
+        }
+
+        .listing-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .listing-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .listing-location {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .listing-date {
+            color: #999;
+            font-size: 0.85rem;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.1);
+            background: white;
+        }
+
+        .favorite-btn.active {
+            color: #ff6b6b;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 2px 8px rgba(245, 87, 108, 0.4);
+            z-index: 10;
+        }
+
+        .listing-card.featured {
+            border: 2px solid #f5576c;
+            box-shadow: 0 4px 16px rgba(245, 87, 108, 0.2);
+        }
+
+        .listing-image-real {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f0f0f0;
+        }
+
+        .listing-images-dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            z-index: 10;
+        }
+
+        .image-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+        }
+
+        .image-dot.active {
+            background: white;
+        }
+
+        /* Rating Styles */
+        .user-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1rem;
+        }
+
+        .rating-count {
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .seller-info {
+            background: #f8f9ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .seller-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .seller-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .seller-details {
+            flex: 1;
+        }
+
+        .seller-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .seller-stats {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .star-rating-input {
+            display: flex;
+            gap: 0.5rem;
+            font-size: 2.5rem;
+            margin: 1.5rem 0;
+            justify-content: center;
+        }
+
+        .star-rating-input .star {
+            cursor: pointer;
+            color: #ddd;
+            transition: all 0.2s ease;
+        }
+
+        .star-rating-input .star:hover,
+        .star-rating-input .star.active {
+            color: #ffd700;
+            transform: scale(1.1);
+        }
+
+        .reviews-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .review-card {
+            background: #f8f9ff;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.25rem;
+        }
+
+        .review-date {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+            margin-top: 0.5rem;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+            line-height: 1;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 0.875rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .image-upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #f8f9ff;
+        }
+
+        .image-upload-area:hover {
+            border-color: #764ba2;
+            background: #f0f2ff;
+        }
+
+        .image-upload-area.dragover {
+            border-color: #764ba2;
+            background: #e8ebff;
+        }
+
+        #imageInput {
+            display: none;
+        }
+
+        .image-preview-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .image-preview {
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .image-preview img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .image-preview-remove {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(255, 107, 107, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 1rem;
+            line-height: 1;
+            z-index: 10;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #fff9e6;
+            border-radius: 8px;
+            border: 1px solid #ffd700;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .featured-info {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.25rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0 1rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .nav-tab {
+            padding: 0.75rem 1.5rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tab:hover {
+            color: #667eea;
+        }
+
+        .nav-tab.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .detail-images-gallery {
+            display: grid;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .detail-main-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .detail-thumbnail-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 0.5rem;
+        }
+
+        .detail-thumbnail {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 4px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .detail-thumbnail:hover {
+            border-color: #667eea;
+        }
+
+        .detail-thumbnail.active {
+            border-color: #667eea;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .categories {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+
+            .listings {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+
+            .detail-main-image {
+                height: 250px;
+            }
+
+            .price-range {
+                flex-direction: column;
+            }
+
+            .seller-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>🏪 MiAnuncios</h1>
+                <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                    <button class="btn" style="background: white; color: #667eea;" onclick="showFavorites()">
+                        ❤️ Favoritos (<span id="favCount">0</span>)
+                    </button>
+                    <button class="btn btn-primary" onclick="openPublishModal()">+ Publicar Anuncio</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" class="search-input" placeholder="¿Qué estás buscando?" onkeyup="applyFilters()">
+                <select id="categoryFilter" onchange="applyFilters()">
+                    <option value="">Todas las categorías</option>
+                    <option value="electronica">Electrónica</option>
+                    <option value="moda">Moda</option>
+                    <option value="hogar">Hogar</option>
+                    <option value="deportes">Deportes</option>
+                    <option value="vehiculos">Vehículos</option>
+                    <option value="otros">Otros</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Filtros Avanzados -->
+        <div class="advanced-filters">
+            <div class="filters-toggle" onclick="toggleFilters()">
+                <h3>🔍 Filtros Avanzados</h3>
+                <span class="toggle-icon" id="toggleIcon">▼</span>
+            </div>
+            <div class="filters-content" id="filtersContent">
+                <div class="filter-group">
+                    <span class="filter-label">Rango de Precio</span>
+                    <div class="price-range">
+                        <input type="number" id="minPrice" class="price-input" placeholder="Mín €" onchange="applyFilters()">
+                        <span>-</span>
+                        <input type="number" id="maxPrice" class="price-input" placeholder="Máx €" onchange="applyFilters()">
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Condición</span>
+                    <div class="filter-chips">
+                        <div class="filter-chip" data-condition="nuevo" onclick="toggleCondition('nuevo')">Nuevo</div>
+                        <div class="filter-chip" data-condition="como nuevo" onclick="toggleCondition('como nuevo')">Como nuevo</div>
+                        <div class="filter-chip" data-condition="buen estado" onclick="toggleCondition('buen estado')">Buen estado</div>
+                        <div class="filter-chip" data-condition="usado" onclick="toggleCondition('usado')">Usado</div>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Valoración mínima</span>
+                    <div class="filter-chips">
+                        <div class="filter-chip" data-rating="5" onclick="setMinRating(5)">⭐ 5 estrellas</div>
+                        <div class="filter-chip" data-rating="4" onclick="setMinRating(4)">⭐ 4+</div>
+                        <div class="filter-chip" data-rating="3" onclick="setMinRating(3)">⭐ 3+</div>
+                        <div class="filter-chip" data-rating="0" onclick="setMinRating(0)">Todas</div>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <span class="filter-label">Ubicación</span>
+                    <input type="text" id="locationFilter" class="search-input" placeholder="Ciudad o provincia" onkeyup="applyFilters()">
+                </div>
+
+                <button class="btn btn-primary" onclick="clearAllFilters()" style="width: 100%; margin-top: 1rem;">Limpiar filtros</button>
+            </div>
+        </div>
+
+        <div class="categories">
+            <div class="category-card" onclick="filterByCategory('electronica')">
+                <div class="category-icon">📱</div>
+                <div class="category-name">Electrónica</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('moda')">
+                <div class="category-icon">👕</div>
+                <div class="category-name">Moda</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('hogar')">
+                <div class="category-icon">🏠</div>
+                <div class="category-name">Hogar</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('deportes')">
+                <div class="category-icon">⚽</div>
+                <div class="category-name">Deportes</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('vehiculos')">
+                <div class="category-icon">🚗</div>
+                <div class="category-name">Vehículos</div>
+            </div>
+            <div class="category-card" onclick="filterByCategory('otros')">
+                <div class="category-icon">📦</div>
+                <div class="category-name">Otros</div>
+            </div>
+        </div>
+
+        <div class="sort-section">
+            <div class="nav-tabs" style="border: none; margin: 0;">
+                <button class="nav-tab active" id="allTab" onclick="showAllListings()">Todos los anuncios</button>
+                <button class="nav-tab" id="favTab" onclick="showFavorites()">Mis favoritos</button>
+            </div>
+
+            <div class="sort-options">
+                <button class="sort-btn active" data-sort="recent" onclick="sortListings('recent')">Más recientes</button>
+                <button class="sort-btn" data-sort="price-low" onclick="sortListings('price-low')">Precio: menor</button>
+                <button class="sort-btn" data-sort="price-high" onclick="sortListings('price-high')">Precio: mayor</button>
+                <button class="sort-btn" data-sort="rating" onclick="sortListings('rating')">Mejor valorados</button>
+            </div>
+        </div>
+
+        <div class="active-filters" id="activeFilters"></div>
+
+        <div id="listingsContainer" class="listings"></div>
+    </div>
+
+    <!-- Modal para publicar anuncio -->
+    <div id="publishModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Publicar Anuncio</h2>
+                <button class="modal-close" onclick="closePublishModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="publishForm" onsubmit="publishListing(event)">
+                    <div class="form-group">
+                        <label for="title">Título *</label>
+                        <input type="text" id="title" required placeholder="Ej: iPhone 13 Pro como nuevo">
+                    </div>
+                    <div class="form-group">
+                        <label for="price">Precio (€) *</label>
+                        <input type="number" id="price" required placeholder="Ej: 500">
+                    </div>
+                    <div class="form-group">
+                        <label for="category">Categoría *</label>
+                        <select id="category" required>
+                            <option value="">Selecciona una categoría</option>
+                            <option value="electronica">Electrónica</option>
+                            <option value="moda">Moda</option>
+                            <option value="hogar">Hogar</option>
+                            <option value="deportes">Deportes</option>
+                            <option value="vehiculos">Vehículos</option>
+                            <option value="otros">Otros</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="conditionSelect">Condición *</label>
+                        <select id="conditionSelect" required>
+                            <option value="">Selecciona condición</option>
+                            <option value="nuevo">Nuevo</option>
+                            <option value="como nuevo">Como nuevo</option>
+                            <option value="buen estado">Buen estado</option>
+                            <option value="usado">Usado</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Ubicación *</label>
+                        <input type="text" id="location" required placeholder="Ej: Madrid">
+                    </div>
+                    <div class="form-group">
+                        <label>Imágenes (máximo 5)</label>
+                        <div class="image-upload-area" id="uploadArea" onclick="document.getElementById('imageInput').click()">
+                            <div style="font-size: 3rem; margin-bottom: 0.5rem;">📷</div>
+                            <div style="font-weight: 600; margin-bottom: 0.25rem;">Haz clic o arrastra imágenes aquí</div>
+                            <div style="font-size: 0.85rem; color: #666;">JPG, PNG o GIF (máx. 5MB por imagen)</div>
+                        </div>
+                        <input type="file" id="imageInput" accept="image/*" multiple onchange="handleImageSelect(event)">
+                        <div id="imagePreviewContainer" class="image-preview-container"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Descripción *</label>
+                        <textarea id="description" required placeholder="Describe tu artículo..."></textarea>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="isFeatured" name="isFeatured">
+                        <div>
+                            <label for="isFeatured">⭐ Destacar mi anuncio (+10€)</label>
+                            <div class="featured-info">Los anuncios destacados aparecen primero y con un diseño especial</div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Publicar Anuncio</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para ver detalle -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="detailTitle"></h2>
+                <button class="modal-close" onclick="closeDetailModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="detailImagesGallery" class="detail-images-gallery"></div>
+                <div id="detailIcon" style="font-size: 5rem; text-align: center; margin: 1rem 0;"></div>
+                <div id="detailPrice" style="font-size: 2rem; font-weight: bold; color: #667eea; margin: 1rem 0;"></div>
+                <div id="detailCondition" style="display: inline-block; background: #e8f5e9; color: #2e7d32; padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;"></div>
+                <div id="detailLocation" style="color: #666; margin: 0.5rem 0;"></div>
+                <div id="detailDate" style="color: #999; margin: 0.5rem 0; font-size: 0.9rem;"></div>
+                <div id="detailFeaturedBadge" style="display: none; margin: 0.5rem 0;">
+                    <span style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.85rem; font-weight: 700;">⭐ ANUNCIO DESTACADO</span>
+                </div>
+
+                <!-- Info del vendedor -->
+                <div class="seller-info">
+                    <div class="seller-header">
+                        <div class="seller-avatar" id="sellerAvatar">👤</div>
+                        <div class="seller-details">
+                            <div class="seller-name" id="sellerName"></div>
+                            <div class="user-rating">
+                                <span class="stars" id="sellerStars"></span>
+                                <span class="rating-count" id="sellerRatingCount"></span>
+                            </div>
+                            <div class="seller-stats">
+                                <span>📦 <span id="sellerListings"></span> anuncios</span>
+                                <span>✅ <span id="sellerSales"></span> ventas</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn" style="width: 100%; background: #667eea; color: white;" onclick="openRatingModal()">⭐ Valorar vendedor</button>
+                </div>
+
+                <h3 style="margin-top: 1.5rem; margin-bottom: 0.5rem;">Descripción</h3>
+                <div id="detailDescription" style="line-height: 1.6; color: #333;"></div>
+
+                <!-- Sección de reseñas -->
+                <div class="reviews-section">
+                    <h3 style="margin-bottom: 1rem;">Valoraciones del vendedor</h3>
+                    <div id="reviewsContainer"></div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-top: 2rem;" onclick="alert('En una versión completa, aquí se mostraría información de contacto del vendedor')">Contactar al vendedor</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para valorar -->
+    <div id="ratingModal" class="modal">
+        <div class="modal-content rating-modal-content">
+            <div class="modal-header">
+                <h2>Valorar vendedor</h2>
+                <button class="modal-close" onclick="closeRatingModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="text-align: center; margin-bottom: 1rem;">¿Cómo fue tu experiencia con este vendedor?</p>
+                <div class="star-rating-input" id="starRatingInput">
+                    <span class="star" data-rating="1" onclick="selectRating(1)">★</span>
+                    <span class="star" data-rating="2" onclick="selectRating(2)">★</span>
+                    <span class="star" data-rating="3" onclick="selectRating(3)">★</span>
+                    <span class="star" data-rating="4" onclick="selectRating(4)">★</span>
+                    <span class="star" data-rating="5" onclick="selectRating(5)">★</span>
+                </div>
+                <div class="form-group">
+                    <label for="reviewText">Comentario (opcional)</label>
+                    <textarea id="reviewText" placeholder="Cuéntanos tu experiencia..."></textarea>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;" onclick="submitRating()">Enviar valoración</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de usuarios (vendedores)
+        const users = {
+            user1: { 
+                name: "Carlos García", 
+                avatar: "👨", 
+                rating: 4.8, 
+                reviewCount: 23, 
+                totalListings: 15, 
+                totalSales: 42,
+                reviews: [
+                    { author: "María López", rating: 5, text: "Excelente vendedor, muy profesional y rápido en la entrega.", date: new Date('2025-01-20') },
+                    { author: "Juan Pérez", rating: 5, text: "Todo perfecto, producto tal como se describe.", date: new Date('2025-01-15') },
+                    { author: "Ana Martín", rating: 4, text: "Buen trato, aunque tardó un poco más de lo esperado.", date: new Date('2025-01-10') }
+                ]
+            },
+            user2: { 
+                name: "Laura Martínez", 
+                avatar: "👩", 
+                rating: 4.9, 
+                reviewCount: 31, 
+                totalListings: 8, 
+                totalSales: 67,
+                reviews: [
+                    { author: "Pedro Sánchez", rating: 5, text: "Muy recomendable, siempre responde rápido.", date: new Date('2025-01-22') },
+                    { author: "Carmen Ruiz", rating: 5, text: "Fantástica experiencia de compra!", date: new Date('2025-01-18') }
+                ]
+            },
+            user3: { 
+                name: "Miguel Ángel", 
+                avatar: "👨‍💼", 
+                rating: 4.6, 
+                reviewCount: 15, 
+                totalListings: 20, 
+                totalSales: 28,
+                reviews: [
+                    { author: "Isabel Torres", rating: 5, text: "Producto en perfecto estado, muy contenta.", date: new Date('2025-01-19') },
+                    { author: "Roberto Gil", rating: 4, text: "Bien en general.", date: new Date('2025-01-12') }
+                ]
+            },
+            user4: { 
+                name: "Sofia Rodríguez", 
+                avatar: "👩‍💻", 
+                rating: 5.0, 
+                reviewCount: 45, 
+                totalListings: 12, 
+                totalSales: 89,
+                reviews: [
+                    { author: "Luis Fernández", rating: 5, text: "La mejor vendedora con la que he tratado. 100% recomendable.", date: new Date('2025-01-24') },
+                    { author: "Elena Castro", rating: 5, text: "Perfecta comunicación y entrega puntual.", date: new Date('2025-01-21') },
+                    { author: "David Moreno", rating: 5, text: "Todo excelente!", date: new Date('2025-01-16') }
+                ]
+            }
+        };
+
+        // Datos de ejemplo con valoraciones
+        let listings = [
+            {
+                id: 1,
+                title: "iPhone 13 Pro 256GB",
+                price: 650,
+                category: "electronica",
+                condition: "como nuevo",
+                location: "Madrid",
+                description: "iPhone 13 Pro en perfecto estado, 256GB, incluye caja y accesorios originales. Sin arañazos ni golpes. Batería al 98%.",
+                date: new Date('2025-01-25'),
+                icon: "📱",
+                images: [],
+                featured: true,
+                seller: "user1"
+            },
+            {
+                id: 2,
+                title: "Bicicleta de montaña Scott",
+                price: 350,
+                category: "deportes",
+                condition: "buen estado",
+                location: "Barcelona",
+                description: "Bicicleta de montaña en buen estado, cambios Shimano, suspensión delantera. Perfecta para rutas. Incluye casco de regalo.",
+                date: new Date('2025-01-24'),
+                icon: "🚴",
+                images: [],
+                featured: false,
+                seller: "user2"
+            },
+            {
+                id: 3,
+                title: "Sofá 3 plazas Ikea",
+                price: 200,
+                category: "hogar",
+                condition: "buen estado",
+                location: "Valencia",
+                description: "Sofá de 3 plazas color gris, muy cómodo. Se entrega desmontado para facilitar transporte. Funda lavable.",
+                date: new Date('2025-01-23'),
+                icon: "🛋️",
+                images: [],
+                featured: false,
+                seller: "user3"
+            },
+            {
+                id: 4,
+                title: "PlayStation 5 con juegos",
+                price: 450,
+                category: "electronica",
+                condition: "como nuevo",
+                location: "Sevilla",
+                description: "PS5 edición estándar con un mando adicional y 3 juegos (FIFA 24, Spider-Man, Horizon). Poco uso, como nueva.",
+                date: new Date('2025-01-22'),
+                icon: "🎮",
+                images: [],
+                featured: true,
+                seller: "user4"
+            },
+            {
+                id: 5,
+                title: "Chaqueta de cuero Zara",
+                price: 80,
+                category: "moda",
+                condition: "nuevo",
+                location: "Bilbao",
+                description: "Chaqueta de cuero genuino, talla M, color negro. Muy buen estado, marca reconocida. Nunca usada, con etiqueta.",
+                date: new Date('2025-01-21'),
+                icon: "🧥",
+                images: [],
+                featured: false,
+                seller: "user1"
+            },
+            {
+                id: 6,
+                title: "Mesa de comedor extensible",
+                price: 150,
+                category: "hogar",
+                condition: "usado",
+                location: "Málaga",
+                description: "Mesa de comedor extensible para 6-8 personas, madera maciza. Muy resistente. Pequeñas marcas de uso normal.",
+                date: new Date('2025-01-20'),
+                icon: "🪑",
+                images: [],
+                featured: false,
+                seller: "user2"
+            },
+            {
+                id: 7,
+                title: "MacBook Air M2 2023",
+                price: 950,
+                category: "electronica",
+                condition: "nuevo",
+                location: "Madrid",
+                description: "MacBook Air con chip M2, 16GB RAM, 512GB SSD. Nuevo sin abrir, regalo empresa. Factura incluida.",
+                date: new Date('2025-01-19'),
+                icon: "💻",
+                images: [],
+                featured: true,
+                seller: "user4"
+            },
+            {
+                id: 8,
+                title: "Zapatillas Nike Air Max",
+                price: 65,
+                category: "moda",
+                condition: "como nuevo",
+                location: "Granada",
+                description: "Zapatillas deportivas Nike Air Max, talla 42, usadas 2 veces. Prácticamente nuevas.",
+                date: new Date('2025-01-18'),
+                icon: "👟",
+                images: [],
+                featured: false,
+                seller: "user3"
+            }
+        ];
+
+        const categoryIcons = {
+            electronica: "📱",
+            moda: "👕",
+            hogar: "🏠",
+            deportes: "⚽",
+            vehiculos: "🚗",
+            otros: "📦"
+        };
+
+        // Sistema de favoritos
+        let favorites = JSON.parse(localStorage.getItem('favorites')) || [];
+        let uploadedImages = [];
+        let currentView = 'all';
+        let currentSort = 'recent';
+        let selectedConditions = [];
+        let minRatingFilter = 0;
+        let currentListingId = null;
+        let selectedRating = 0;
+
+        // Filtros
+        function toggleFilters() {
+            const content = document.getElementById('filtersContent');
+            const icon = document.getElementById('toggleIcon');
+            content.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+
+        function toggleCondition(condition) {
+            const index = selectedConditions.indexOf(condition);
+            if (index > -1) {
+                selectedConditions.splice(index, 1);
+            } else {
+                selectedConditions.push(condition);
+            }
+            
+            document.querySelectorAll('[data-condition]').forEach(chip => {
+                if (chip.dataset.condition === condition) {
+                    chip.classList.toggle('active');
+                }
+            });
+            
+            applyFilters();
+        }
+
+        function setMinRating(rating) {
+            minRatingFilter = rating;
+            document.querySelectorAll('[data-rating]').forEach(chip => {
+                chip.classList.remove('active');
+                if (parseInt(chip.dataset.rating) === rating) {
+                    chip.classList.add('active');
+                }
+            });
+            applyFilters();
+        }
+
+        function clearAllFilters() {
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            document.getElementById('locationFilter').value = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('categoryFilter').value = '';
+            selectedConditions = [];
+            minRatingFilter = 0;
+            
+            document.querySelectorAll('.filter-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            document.querySelector('[data-rating="0"]').classList.add('active');
+            
+            applyFilters();
+        }
+
+        function applyFilters() {
+            if (currentView === 'favorites') return;
+            
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const categoryFilter = document.getElementById('categoryFilter').value;
+            const minPrice = parseFloat(document.getElementById('minPrice').value) || 0;
+            const maxPrice = parseFloat(document.getElementById('maxPrice').value) || Infinity;
+            const locationFilter = document.getElementById('locationFilter').value.toLowerCase();
+
+            let filtered = listings.filter(listing => {
+                const seller = users[listing.seller];
+                const matchesSearch = listing.title.toLowerCase().includes(searchTerm) || 
+                                    listing.description.toLowerCase().includes(searchTerm);
+                const matchesCategory = !categoryFilter || listing.category === categoryFilter;
+                const matchesPrice = listing.price >= minPrice && listing.price <= maxPrice;
+                const matchesLocation = !locationFilter || listing.location.toLowerCase().includes(locationFilter);
+                const matchesCondition = selectedConditions.length === 0 || selectedConditions.includes(listing.condition);
+                const matchesRating = minRatingFilter === 0 || seller.rating >= minRatingFilter;
+                
+                return matchesSearch && matchesCategory && matchesPrice && matchesLocation && matchesCondition && matchesRating;
+            });
+
+            updateActiveFilters();
+            renderListings(filtered);
+        }
+
+        function updateActiveFilters() {
+            const container = document.getElementById('activeFilters');
+            const tags = [];
+
+            const minPrice = document.getElementById('minPrice').value;
+            const maxPrice = document.getElementById('maxPrice').value;
+            if (minPrice || maxPrice) {
+                tags.push(`Precio: ${minPrice || '0'}€ - ${maxPrice || '∞'}€`);
+            }
+
+            if (selectedConditions.length > 0) {
+                tags.push(`Condición: ${selectedConditions.join(', ')}`);
+            }
+
+            if (minRatingFilter > 0) {
+                tags.push(`Valoración: ${minRatingFilter}+ estrellas`);
+            }
+
+            const locationFilter = document.getElementById('locationFilter').value;
+            if (locationFilter) {
+                tags.push(`Ubicación: ${locationFilter}`);
+            }
+
+            container.innerHTML = tags.map(tag => `
+                <div class="active-filter-tag">
+                    ${tag}
+                    <button onclick="clearAllFilters()">×</button>
+                </div>
+            `).join('');
+        }
+
+        function sortListings(sortType) {
+            currentSort = sortType;
+            document.querySelectorAll('.sort-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.sort === sortType) {
+                    btn.classList.add('active');
+                }
+            });
+            applyFilters();
+        }
+
+        function updateFavCount() {
+            document.getElementById('favCount').textContent = favorites.length;
+        }
+
+        function toggleFavorite(id, event) {
+            event.stopPropagation();
+            const index = favorites.indexOf(id);
+            
+            if (index > -1) {
+                favorites.splice(index, 1);
+            } else {
+                favorites.push(id);
+            }
+            
+            localStorage.setItem('favorites', JSON.stringify(favorites));
+            updateFavCount();
+            
+            if (currentView === 'favorites') {
+                showFavorites();
+            } else {
+                applyFilters();
+            }
+        }
+
+        function isFavorite(id) {
+            return favorites.includes(id);
+        }
+
+        function showAllListings() {
+            currentView = 'all';
+            document.getElementById('allTab').classList.add('active');
+            document.getElementById('favTab').classList.remove('active');
+            applyFilters();
+        }
+
+        function showFavorites() {
+            currentView = 'favorites';
+            document.getElementById('allTab').classList.remove('active');
+            document.getElementById('favTab').classList.add('active');
+            
+            const favListings = listings.filter(l => favorites.includes(l.id));
+            renderListings(favListings);
+        }
+
+        // Sistema de subida de imágenes
+        function handleImageSelect(event) {
+            const files = Array.from(event.target.files);
+            processImages(files);
+        }
+
+        function processImages(files) {
+            if (uploadedImages.length + files.length > 5) {
+                alert('Máximo 5 imágenes permitidas');
+                return;
+            }
+
+            files.forEach(file => {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert(`La imagen ${file.name} es muy grande. Máximo 5MB.`);
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImages.push({
+                        data: e.target.result,
+                        name: file.name
+                    });
+                    renderImagePreviews();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderImagePreviews() {
+            const container = document.getElementById('imagePreviewContainer');
+            container.innerHTML = uploadedImages.map((img, index) => `
+                <div class="image-preview">
+                    <img src="${img.data}" alt="${img.name}">
+                    <button class="image-preview-remove" onclick="removeImage(${index})">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        function removeImage(index) {
+            uploadedImages.splice(index, 1);
+            renderImagePreviews();
+        }
+
+        // Drag and drop para imágenes
+        const uploadArea = document.getElementById('uploadArea');
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            const files = Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/'));
+            processImages(files);
+        });
+
+        function getStars(rating) {
+            const fullStars = Math.floor(rating);
+            const hasHalf = rating % 1 >= 0.5;
+            let stars = '★'.repeat(fullStars);
+            if (hasHalf) stars += '☆';
+            stars += '☆'.repeat(5 - Math.ceil(rating));
+            return stars;
+        }
+
+        function renderListings(listingsToRender = listings) {
+            const container = document.getElementById('listingsContainer');
+            
+            // Aplicar ordenamiento
+            let sortedListings = [...listingsToRender];
+            
+            switch(currentSort) {
+                case 'recent':
+                    sortedListings.sort((a, b) => {
+                        if (a.featured && !b.featured) return -1;
+                        if (!a.featured && b.featured) return 1;
+                        return b.date - a.date;
+                    });
+                    break;
+                case 'price-low':
+                    sortedListings.sort((a, b) => a.price - b.price);
+                    break;
+                case 'price-high':
+                    sortedListings.sort((a, b) => b.price - a.price);
+                    break;
+                case 'rating':
+                    sortedListings.sort((a, b) => users[b.seller].rating - users[a.seller].rating);
+                    break;
+            }
+            
+            if (sortedListings.length === 0) {
+                const message = currentView === 'favorites' 
+                    ? '<h3>No tienes favoritos</h3><p>Haz clic en el corazón de los anuncios que te gusten</p>'
+                    : '<h3>No se encontraron anuncios</h3><p>Intenta con otros términos de búsqueda</p>';
+                container.innerHTML = `<div class="no-results">${message}</div>`;
+                return;
+            }
+
+            container.innerHTML = sortedListings.map(listing => {
+                const seller = users[listing.seller];
+                const imageHtml = listing.images && listing.images.length > 0
+                    ? `<img src="${listing.images[0]}" class="listing-image-real" alt="${listing.title}">`
+                    : `<div class="listing-image">${listing.icon}</div>`;
+                
+                const featuredBadge = listing.featured 
+                    ? '<div class="featured-badge">⭐ Destacado</div>' 
+                    : '';
+                
+                const imageDots = listing.images && listing.images.length > 1
+                    ? `<div class="listing-images-dots">
+                        ${listing.images.map((_, i) => `<div class="image-dot ${i === 0 ? 'active' : ''}"></div>`).join('')}
+                       </div>`
+                    : '';
+                
+                return `
+                    <div class="listing-card ${listing.featured ? 'featured' : ''}" onclick="showDetail(${listing.id})">
+                        <div style="position: relative;">
+                            ${imageHtml}
+                            ${featuredBadge}
+                            ${imageDots}
+                            <button class="favorite-btn ${isFavorite(listing.id) ? 'active' : ''}" onclick="toggleFavorite(${listing.id}, event)">
+                                ${isFavorite(listing.id) ? '❤️' : '🤍'}
+                            </button>
+                        </div>
+                        <div class="listing-content">
+                            <div class="listing-title">${listing.title}</div>
+                            <div class="listing-price">${listing.price}€</div>
+                            <div class="user-rating">
+                                <span class="stars">${getStars(seller.rating)}</span>
+                                <span class="rating-count">(${seller.reviewCount})</span>
+                            </div>
+                            <div class="listing-location">📍 ${listing.location}</div>
+                            <div class="listing-date">${formatDate(listing.date)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function formatDate(date) {
+            const now = new Date();
+            const diffTime = Math.abs(now - date);
+            const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            if (diffDays === 0) return 'Hoy';
+            if (diffDays === 1) return 'Ayer';
+            if (diffDays < 7) return `Hace ${diffDays} días`;
+            return date.toLocaleDateString('es-ES');
+        }
+
+        function filterByCategory(category) {
+            currentView = 'all';
+            document.getElementById('allTab').classList.add('active');
+            document.getElementById('favTab').classList.remove('active');
+            document.getElementById('categoryFilter').value = category;
+            applyFilters();
+        }
+
+        function openPublishModal() {
+            document.getElementById('publishModal').classList.add('active');
+        }
+
+        function closePublishModal() {
+            document.getElementById('publishModal').classList.remove('active');
+            document.getElementById('publishForm').reset();
+            uploadedImages = [];
+            renderImagePreviews();
+        }
+
+        function publishListing(event) {
+            event.preventDefault();
+            
+            const isFeatured = document.getElementById('isFeatured').checked;
+            
+            const newListing = {
+                id: listings.length + 1,
+                title: document.getElementById('title').value,
+                price: parseFloat(document.getElementById('price').value),
+                category: document.getElementById('category').value,
+                condition: document.getElementById('conditionSelect').value,
+                location: document.getElementById('location').value,
+                description: document.getElementById('description').value,
+                date: new Date(),
+                icon: categoryIcons[document.getElementById('category').value],
+                images: uploadedImages.map(img => img.data),
+                featured: isFeatured,
+                seller: 'user1' // Asignar vendedor por defecto
+            };
+
+            listings.unshift(newListing);
+            applyFilters();
+            closePublishModal();
+            
+            const message = isFeatured 
+                ? '¡Anuncio destacado publicado con éxito! Tu anuncio aparecerá en las primeras posiciones.' 
+                : '¡Anuncio publicado con éxito!';
+            alert(message);
+        }
+
+        let currentImageIndex = 0;
+
+        function showDetail(id) {
+            const listing = listings.find(l => l.id === id);
+            if (!listing) return;
+
+            currentListingId = id;
+            const seller = users[listing.seller];
+
+            document.getElementById('detailTitle').textContent = listing.title;
+            document.getElementById('detailPrice').textContent = listing.price + '€';
+            document.getElementById('detailCondition').textContent = `Condición: ${listing.condition}`;
+            document.getElementById('detailLocation').textContent = '📍 ' + listing.location;
+            document.getElementById('detailDate').textContent = 'Publicado: ' + formatDate(listing.date);
+            document.getElementById('detailDescription').textContent = listing.description;
+            
+            // Info del vendedor
+            document.getElementById('sellerAvatar').textContent = seller.avatar;
+            document.getElementById('sellerName').textContent = seller.name;
+            document.getElementById('sellerStars').textContent = getStars(seller.rating);
+            document.getElementById('sellerRatingCount').textContent = `(${seller.reviewCount} valoraciones)`;
+            document.getElementById('sellerListings').textContent = seller.totalListings;
+            document.getElementById('sellerSales').textContent = seller.totalSales;
+            
+            // Reseñas
+            const reviewsContainer = document.getElementById('reviewsContainer');
+            if (seller.reviews && seller.reviews.length > 0) {
+                reviewsContainer.innerHTML = seller.reviews.map(review => `
+                    <div class="review-card">
+                        <div class="review-header">
+                            <div>
+                                <div class="review-author">${review.author}</div>
+                                <div class="user-rating">
+                                    <span class="stars">${getStars(review.rating)}</span>
+                                </div>
+                            </div>
+                            <div class="review-date">${formatDate(review.date)}</div>
+                        </div>
+                        <div class="review-text">${review.text}</div>
+                    </div>
+                `).join('');
+            } else {
+                reviewsContainer.innerHTML = '<p style="color: #999; text-align: center;">Aún no hay valoraciones</p>';
+            }
+            
+            // Mostrar badge de destacado
+            const featuredBadge = document.getElementById('detailFeaturedBadge');
+            if (listing.featured) {
+                featuredBadge.style.display = 'block';
+            } else {
+                featuredBadge.style.display = 'none';
+            }
+            
+            // Galería de imágenes
+            const gallery = document.getElementById('detailImagesGallery');
+            const iconDiv = document.getElementById('detailIcon');
+            
+            if (listing.images && listing.images.length > 0) {
+                currentImageIndex = 0;
+                iconDiv.style.display = 'none';
+                gallery.style.display = 'grid';
+                
+                const mainImageHtml = `<img src="${listing.images[0]}" class="detail-main-image" id="mainImage" onclick="nextImage(${id})">`;
+                
+                const thumbnailsHtml = listing.images.length > 1 
+                    ? `<div class="detail-thumbnail-container">
+                        ${listing.images.map((img, i) => `
+                            <img src="${img}" class="detail-thumbnail ${i === 0 ? 'active' : ''}" 
+                                onclick="changeImage(${id}, ${i})">
+                        `).join('')}
+                       </div>`
+                    : '';
+                
+                gallery.innerHTML = mainImageHtml + thumbnailsHtml;
+            } else {
+                iconDiv.style.display = 'block';
+                iconDiv.textContent = listing.icon;
+                gallery.style.display = 'none';
+            }
+            
+            document.getElementById('detailModal').classList.add('active');
+        }
+
+        function changeImage(listingId, index) {
+            const listing = listings.find(l => l.id === listingId);
+            if (!listing || !listing.images) return;
+            
+            currentImageIndex = index;
+            document.getElementById('mainImage').src = listing.images[index];
+            
+            document.querySelectorAll('.detail-thumbnail').forEach((thumb, i) => {
+                thumb.classList.toggle('active', i === index);
+            });
+        }
+
+        function nextImage(listingId) {
+            const listing = listings.find(l => l.id === listingId);
+            if (!listing || !listing.images || listing.images.length <= 1) return;
+            
+            currentImageIndex = (currentImageIndex + 1) % listing.images.length;
+            changeImage(listingId, currentImageIndex);
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.remove('active');
+        }
+
+        // Sistema de valoraciones
+        function openRatingModal() {
+            selectedRating = 0;
+            document.querySelectorAll('#starRatingInput .star').forEach(star => {
+                star.classList.remove('active');
+            });
+            document.getElementById('reviewText').value = '';
+            document.getElementById('ratingModal').classList.add('active');
+        }
+
+        function closeRatingModal() {
+            document.getElementById('ratingModal').classList.remove('active');
+        }
+
+        function selectRating(rating) {
+            selectedRating = rating;
+            document.querySelectorAll('#starRatingInput .star').forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        function submitRating() {
+            if (selectedRating === 0) {
+                alert('Por favor selecciona una valoración');
+                return;
+            }
+
+            const reviewText = document.getElementById('reviewText').value;
+            const listing = listings.find(l => l.id === currentListingId);
+            if (!listing) return;
+
+            const seller = users[listing.seller];
+            
+            // Agregar nueva reseña
+            const newReview = {
+                author: "Usuario Actual",
+                rating: selectedRating,
+                text: reviewText || "Sin comentario",
+                date: new Date()
+            };
+            
+            seller.reviews.unshift(newReview);
+            seller.reviewCount++;
+            
+            // Recalcular rating promedio
+            const totalRating = seller.reviews.reduce((sum, review) => sum + review.rating, 0);
+            seller.rating = parseFloat((totalRating / seller.reviews.length).toFixed(1));
+
+            closeRatingModal();
+            showDetail(currentListingId); // Recargar el detalle
+            alert('¡Gracias por tu valoración!');
+        }
+
+        // Cerrar modales al hacer clic fuera
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // Inicializar
+        updateFavCount();
+        renderListings();
+    </script>
+</body>
+</html>
